@@ -10,8 +10,16 @@ stargazers
 releases
 commits -->
 
-[![Fork Project](https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)](https://github.com/JerMa88/PyTAO/fork)
-[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/jerma88/pytao)](https://github.com/jerma88/pytao/releases/latest)
+[![GitHub license](https://img.shields.io/github/license/jerma88/pytao?color=blue)](https://github.com/jerma88/pytao/blob/master/LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/jerma88/pytao)](https://github.com/jerma88/pytao)
+
+[![GitHub forks](https://img.shields.io/github/forks/jerma88/pytao)](https://github.com/jerma88/pytao/fork)
+[![GitHub issues](https://img.shields.io/github/issues/jerma88/pytao)](https://github.com/jerma88/pytao/issues)
+[![GitHub contributors](https://img.shields.io/github/contributors/jerma88/pytao)](https://github.com/jerma88/pytao/graphs/contributors)
+[![GitHub last commit](https://img.shields.io/github/last-commit/jerma88/pytao)](https://github.com/jerma88/pytao/commits/master)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/jerma88/pytao)](https://github.com/jerma88/pytao/pulls)
+
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
 [![Website](https://img.shields.io/website-up-down-green-red/http/shields.io.svg)](https://jerma88.github.io/projects/PyTAO/)
 
