@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module taopackage.pdbcrd2oniom</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="taopackage.html" class="white">taopackage</a>.pdbcrd2oniom</strong> (version 2.0.0, 07-31-2025)</td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/pdbcrd2oniom.py">/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/pdbcrd2oniom.py</a></td></tr></table>
+    <p><span class="code">NAME<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PDBCRD2ONIOM&nbsp;-&nbsp;Takes&nbsp;the&nbsp;coordinates&nbsp;from&nbsp;a&nbsp;PDB&nbsp;file,&nbsp;and&nbsp;puts&nbsp;them&nbsp;into<br>
+&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;file<br>
+&nbsp;<br>
+SYNOPSIS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;pdbcrd2oniom.py&nbsp;[&nbsp;-d?&nbsp;(?:0~3)&nbsp;]&nbsp;[&nbsp;-g&nbsp;ONIOM_file_name&nbsp;]&nbsp;[&nbsp;-h&nbsp;]&nbsp;[&nbsp;-o<br>
+&nbsp;&nbsp;&nbsp;&nbsp;output_ONIOM_file_name&nbsp;]&nbsp;[&nbsp;-pdb&nbsp;PDB_file_name&nbsp;]&nbsp;[&nbsp;-q&nbsp;]<br>
+&nbsp;<br>
+DESCRIPTION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;program&nbsp;generates&nbsp;a&nbsp;new&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;from&nbsp;a&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;with&nbsp;coordinates&nbsp;from&nbsp;a&nbsp;given&nbsp;PDB&nbsp;file.<br>
+&nbsp;<br>
+OPTIONS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Command&nbsp;line&nbsp;option&nbsp;specifications&nbsp;are&nbsp;processed&nbsp;from&nbsp;left&nbsp;to&nbsp;right&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;may&nbsp;be&nbsp;specified&nbsp;more&nbsp;than&nbsp;once.&nbsp;If&nbsp;conflicting&nbsp;options&nbsp;are&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;later&nbsp;specifications&nbsp;override&nbsp;earlier&nbsp;ones.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-d?&nbsp;(?:0~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn&nbsp;on&nbsp;debug&nbsp;printing.&nbsp;The&nbsp;printing&nbsp;level&nbsp;can&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controlled&nbsp;by&nbsp;a&nbsp;given&nbsp;number.&nbsp;The&nbsp;larger&nbsp;the&nbsp;number,&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;information&nbsp;will&nbsp;be&nbsp;printed&nbsp;when&nbsp;the&nbsp;program&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-g&nbsp;ONIOM_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-h<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;full&nbsp;PDBCRD2ONIOM&nbsp;documentation&nbsp;via&nbsp;perldoc.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cannot&nbsp;be&nbsp;used&nbsp;with&nbsp;other&nbsp;options.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-o&nbsp;output_ONIOM_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Output&nbsp;ONIOM&nbsp;file.&nbsp;Default&nbsp;name&nbsp;will&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output_ONIOM_file_name_NEW.gjf.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-pdb&nbsp;PDB_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PDB&nbsp;file.&nbsp;Coordinates&nbsp;from&nbsp;this&nbsp;PDB&nbsp;file&nbsp;will&nbsp;be&nbsp;used&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generate&nbsp;a&nbsp;new&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;using&nbsp;the&nbsp;given&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;as&nbsp;a&nbsp;template.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run&nbsp;in&nbsp;quiet&nbsp;mode&nbsp;and&nbsp;do&nbsp;not&nbsp;print&nbsp;progress&nbsp;messages.<br>
+&nbsp;<br>
+EXAMPLES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;pdbcrd2oniom.py<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Called&nbsp;without&nbsp;any&nbsp;parameters,&nbsp;PDBCRD2ONIOM&nbsp;will&nbsp;display&nbsp;usage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information.&nbsp;If&nbsp;-h&nbsp;or&nbsp;--help&nbsp;is&nbsp;passed&nbsp;then&nbsp;the&nbsp;full&nbsp;PDBCRD2ONIOM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentation&nbsp;is&nbsp;displayed&nbsp;via&nbsp;perldoc.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;pdbcrd2oniom.py&nbsp;-g&nbsp;foo.gjf&nbsp;-pdb&nbsp;new.pdb&nbsp;-o&nbsp;foo_New.gjf<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PDBCRD2ONIOM&nbsp;reads&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;foo.gjf,&nbsp;then&nbsp;creates<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;new&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;named&nbsp;foo_New.gjf&nbsp;using&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coordinates&nbsp;from&nbsp;the&nbsp;PDB&nbsp;file&nbsp;new.pdb.<br>
+&nbsp;<br>
+NOTES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PDBCRD2ONIOM&nbsp;is&nbsp;very&nbsp;different&nbsp;from&nbsp;PDB2ONIOM.&nbsp;PDB2ONIOM&nbsp;creates&nbsp;a&nbsp;new<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;using&nbsp;a&nbsp;PDB&nbsp;file.&nbsp;PDBCRD2ONIOM&nbsp;needs&nbsp;a&nbsp;PDB&nbsp;file&nbsp;and&nbsp;an<br>
+&nbsp;&nbsp;&nbsp;&nbsp;existing&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;as&nbsp;a&nbsp;template.&nbsp;These&nbsp;two&nbsp;files&nbsp;should<br>
+&nbsp;&nbsp;&nbsp;&nbsp;have&nbsp;exactly&nbsp;the&nbsp;same&nbsp;number&nbsp;and&nbsp;types&nbsp;of&nbsp;atoms&nbsp;and&nbsp;in&nbsp;the&nbsp;exact&nbsp;same<br>
+&nbsp;&nbsp;&nbsp;&nbsp;order.&nbsp;PDBCRD2ONIOM&nbsp;then&nbsp;takes&nbsp;ONLY&nbsp;coordinates&nbsp;from&nbsp;the&nbsp;given&nbsp;PDB&nbsp;file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;replaces&nbsp;ONLY&nbsp;the&nbsp;coordinates&nbsp;in&nbsp;the&nbsp;given&nbsp;Gaussian&nbsp;ONIOM&nbsp;input<br>
+&nbsp;&nbsp;&nbsp;&nbsp;file,&nbsp;nothing&nbsp;else.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;reason&nbsp;for&nbsp;developing&nbsp;this&nbsp;tool&nbsp;is&nbsp;that&nbsp;some&nbsp;users&nbsp;may&nbsp;find&nbsp;it<br>
+&nbsp;&nbsp;&nbsp;&nbsp;easier&nbsp;to&nbsp;manipulate&nbsp;biomolecule&nbsp;structures&nbsp;when&nbsp;using&nbsp;PDB&nbsp;files.&nbsp;Using<br>
+&nbsp;&nbsp;&nbsp;&nbsp;both&nbsp;PDBCRD2ONIOM&nbsp;and&nbsp;ONIOM2PDB,&nbsp;users&nbsp;can&nbsp;easily&nbsp;create&nbsp;a&nbsp;PDB&nbsp;file&nbsp;with<br>
+&nbsp;&nbsp;&nbsp;&nbsp;an&nbsp;optimized&nbsp;geometry&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;file&nbsp;using&nbsp;ONIOM2PDB,&nbsp;make<br>
+&nbsp;&nbsp;&nbsp;&nbsp;some&nbsp;changes&nbsp;to&nbsp;the&nbsp;structure&nbsp;in&nbsp;the&nbsp;PDB&nbsp;file&nbsp;using&nbsp;their&nbsp;favorite&nbsp;tools<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(to&nbsp;create&nbsp;transition&nbsp;state&nbsp;or&nbsp;product,&nbsp;etc),&nbsp;and&nbsp;create&nbsp;a&nbsp;new&nbsp;ONIOM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;input&nbsp;file&nbsp;with&nbsp;modified&nbsp;coordinates&nbsp;using&nbsp;PDBCRD2ONIOM.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Please&nbsp;keep&nbsp;in&nbsp;mind&nbsp;that&nbsp;a&nbsp;PDB&nbsp;file&nbsp;only&nbsp;keeps&nbsp;3&nbsp;decimal&nbsp;places&nbsp;for&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;coordinate&nbsp;value.&nbsp;This&nbsp;is&nbsp;less&nbsp;than&nbsp;in&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;job&nbsp;file&nbsp;(6<br>
+&nbsp;&nbsp;&nbsp;&nbsp;decmial&nbsp;places).<br>
+&nbsp;<br>
+VERSION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.0.0<br>
+&nbsp;<br>
+AUTHOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zerui&nbsp;"Jerry"&nbsp;Ma,&nbsp;&lt;jerryma@smu.edu&gt;<br>
+&nbsp;<br>
+COPYRIGHT<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;(c)&nbsp;2009~2010&nbsp;by&nbsp;Peng&nbsp;Tao</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = []</td></tr></table><p>
+<table class="section">
+<tr class="decor author-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Author</strong></td></tr>
+    
+<tr><td class="decor author-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Zerui&nbsp;Ma&nbsp;&lt;jerryma@smu.edu&gt;</td></tr></table><p>
+<table class="section">
+<tr class="decor credits-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Credits</strong></td></tr>
+    
+<tr><td class="decor credits-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><br>
+Peng&nbsp;Tao,&nbsp;for&nbsp;the&nbsp;TAO&nbsp;package&nbsp;and&nbsp;tasking&nbsp;me&nbsp;to&nbsp;translate&nbsp;the&nbsp;package&nbsp;from&nbsp;PERL&nbsp;into&nbsp;Python.<br>
+Larry&nbsp;Wall,&nbsp;for&nbsp;the&nbsp;first&nbsp;postmodern&nbsp;computer&nbsp;language.<br>
+Guido&nbsp;van&nbsp;Rossum,&nbsp;for&nbsp;an&nbsp;excellent&nbsp;programming&nbsp;language.<br>
+</td></tr></table>
+</body></html>

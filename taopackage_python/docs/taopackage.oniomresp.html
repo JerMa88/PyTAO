@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module taopackage.oniomresp</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="taopackage.html" class="white">taopackage</a>.oniomresp</strong> (version 2.0.0, 07-31-2025)</td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/oniomresp.py">/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/oniomresp.py</a></td></tr></table>
+    <p><span class="code">NAME<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOMRESP&nbsp;-&nbsp;Utility&nbsp;to&nbsp;assist&nbsp;in&nbsp;the&nbsp;RESP&nbsp;charge&nbsp;fitting&nbsp;process&nbsp;of<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;calculations<br>
+&nbsp;<br>
+SYNOPSIS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py&nbsp;[&nbsp;-d?&nbsp;(?:0~3)&nbsp;]&nbsp;[&nbsp;-m?&nbsp;1~3&nbsp;]&nbsp;[&nbsp;-q&nbsp;]&nbsp;[&nbsp;-h&nbsp;]&nbsp;[&nbsp;-mid&nbsp;]&nbsp;[&nbsp;-g<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Gaussian_file_name&nbsp;][&nbsp;-o&nbsp;output_file_name&nbsp;]&nbsp;[&nbsp;-#&nbsp;number&nbsp;]&nbsp;[&nbsp;-s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;step_number&nbsp;]&nbsp;[&nbsp;-qin&nbsp;charge_qout_file&nbsp;]&nbsp;[&nbsp;-p&nbsp;map_file&nbsp;]&nbsp;[&nbsp;-c<br>
+&nbsp;&nbsp;&nbsp;&nbsp;charge_compare_file&nbsp;]&nbsp;[&nbsp;-list&nbsp;atom_list_file&nbsp;]<br>
+&nbsp;<br>
+DESCRIPTION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;program&nbsp;generates&nbsp;a&nbsp;Gaussian&nbsp;input&nbsp;file&nbsp;for&nbsp;an&nbsp;ESP&nbsp;calculation&nbsp;or&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;RESP&nbsp;fitting&nbsp;input&nbsp;file&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;log&nbsp;file&nbsp;or&nbsp;takes&nbsp;partial<br>
+&nbsp;&nbsp;&nbsp;&nbsp;charges&nbsp;and&nbsp;adds&nbsp;them&nbsp;to&nbsp;an&nbsp;ONIOM&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;There&nbsp;are&nbsp;three&nbsp;different&nbsp;tasks&nbsp;that&nbsp;ONIOMRESP&nbsp;can&nbsp;do,&nbsp;therefore,&nbsp;there<br>
+&nbsp;&nbsp;&nbsp;&nbsp;are&nbsp;three&nbsp;modes&nbsp;(controlled&nbsp;by&nbsp;flag&nbsp;-m?)&nbsp;to&nbsp;run&nbsp;ONIOMRESP.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mode&nbsp;-m1&nbsp;Generate&nbsp;a&nbsp;Gaussian&nbsp;input&nbsp;file&nbsp;for&nbsp;an&nbsp;ESP&nbsp;calculation&nbsp;from&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;log&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mode&nbsp;-m2&nbsp;Generate&nbsp;a&nbsp;RESP&nbsp;input&nbsp;file&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;log&nbsp;file<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mode&nbsp;-m3&nbsp;Take&nbsp;the&nbsp;partial&nbsp;charges&nbsp;from&nbsp;a&nbsp;given&nbsp;charge&nbsp;file&nbsp;and&nbsp;add&nbsp;them<br>
+&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+OPTIONS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Command&nbsp;line&nbsp;option&nbsp;specifications&nbsp;are&nbsp;processed&nbsp;from&nbsp;left&nbsp;to&nbsp;right&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;may&nbsp;be&nbsp;specified&nbsp;more&nbsp;than&nbsp;once.&nbsp;If&nbsp;conflicting&nbsp;options&nbsp;are&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;later&nbsp;specifications&nbsp;override&nbsp;earlier&nbsp;ones.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-d?&nbsp;(?:0~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn&nbsp;on&nbsp;debug&nbsp;printing.&nbsp;The&nbsp;printing&nbsp;level&nbsp;can&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controlled&nbsp;by&nbsp;a&nbsp;given&nbsp;number.&nbsp;The&nbsp;larger&nbsp;the&nbsp;number,&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;information&nbsp;will&nbsp;be&nbsp;printed&nbsp;when&nbsp;the&nbsp;program&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-m?&nbsp;(?:1~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Running&nbsp;mode&nbsp;setup.&nbsp;There&nbsp;are&nbsp;three&nbsp;modes:&nbsp;-m1,&nbsp;-m2,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-m3.&nbsp;Default&nbsp;(either&nbsp;-m&nbsp;or&nbsp;no&nbsp;flag)&nbsp;is&nbsp;-m1.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode&nbsp;-m1&nbsp;Generate&nbsp;a&nbsp;Gaussian&nbsp;input&nbsp;file&nbsp;for&nbsp;an&nbsp;ESP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;calculation&nbsp;from&nbsp;a&nbsp;given&nbsp;Gaussian&nbsp;log&nbsp;file.&nbsp;The&nbsp;reason<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;using&nbsp;a&nbsp;the&nbsp;Gaussian&nbsp;log&nbsp;file&nbsp;is&nbsp;that&nbsp;scaling<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factors&nbsp;(listed&nbsp;in&nbsp;the&nbsp;log&nbsp;file&nbsp;on&nbsp;lines&nbsp;"ONIOM:&nbsp;Cut<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beween")&nbsp;for&nbsp;positioning&nbsp;the&nbsp;hydrogen&nbsp;capping&nbsp;atoms&nbsp;are<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;available&nbsp;in&nbsp;the&nbsp;log&nbsp;file.&nbsp;usage:&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py&nbsp;-m1&nbsp;-g&nbsp;gaussianlogfile.log&nbsp;-o&nbsp;gaussianinput_4ESP.gjf<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;output&nbsp;file&nbsp;name&nbsp;is&nbsp;defined&nbsp;as&nbsp;following.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;no&nbsp;-o&nbsp;flag&nbsp;is&nbsp;given,&nbsp;then&nbsp;_4ESP.gjf&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;base&nbsp;of&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;given&nbsp;gaussian&nbsp;log&nbsp;file.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.g.&nbsp;gaussianlogfile_4ESP.gjf&nbsp;will&nbsp;be&nbsp;generated&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;gaussianlogfile.log<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode&nbsp;-m2&nbsp;Generate&nbsp;a&nbsp;RESP&nbsp;setup.in&nbsp;file&nbsp;from&nbsp;a&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log&nbsp;file&nbsp;usage:&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py&nbsp;-m2&nbsp;-g&nbsp;gaussianlogfile.log&nbsp;-o&nbsp;respsetupfile.in<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;output&nbsp;file&nbsp;name&nbsp;is&nbsp;defined&nbsp;as&nbsp;following.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;no&nbsp;-o&nbsp;flag&nbsp;is&nbsp;given,&nbsp;then&nbsp;_RESP.in&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;base&nbsp;of&nbsp;the&nbsp;given&nbsp;gausian&nbsp;log&nbsp;file.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.g.&nbsp;gaussianlogfile_4ESP_RESP.in&nbsp;will&nbsp;be&nbsp;generated&nbsp;from&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gaussianlogfile_4ESP.log<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;mode&nbsp;will&nbsp;take&nbsp;the&nbsp;log&nbsp;file&nbsp;and&nbsp;generate&nbsp;a&nbsp;RESP&nbsp;setup.in&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode&nbsp;-m3&nbsp;Take&nbsp;the&nbsp;partial&nbsp;charges&nbsp;from&nbsp;given&nbsp;charge&nbsp;file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;add&nbsp;them&nbsp;to&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;usage:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py&nbsp;-m3&nbsp;-g&nbsp;oniomfilename.gjf&nbsp;-qin&nbsp;RESPchargefile.qout&nbsp;-o&nbsp;newoniomfile.gjf&nbsp;-c&nbsp;chargecomparefile.txt<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;output&nbsp;file&nbsp;name&nbsp;is&nbsp;defined&nbsp;as&nbsp;following.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;no&nbsp;-o&nbsp;flag&nbsp;is&nbsp;given,&nbsp;then&nbsp;_NEWchg.gjf&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;base&nbsp;of&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;given&nbsp;gaussian&nbsp;ONIOM&nbsp;input&nbsp;file.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.g.&nbsp;gaussianinput_NEWchg.gjf&nbsp;will&nbsp;be&nbsp;generated&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;gaussianinput.gjf<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;chargecomparefile.txt&nbsp;has&nbsp;both&nbsp;old&nbsp;and&nbsp;new&nbsp;partial&nbsp;charges&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;comparison&nbsp;purpose<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;output&nbsp;file&nbsp;name&nbsp;is&nbsp;defined&nbsp;as&nbsp;following.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;no&nbsp;-c&nbsp;flag&nbsp;is&nbsp;given,&nbsp;then&nbsp;_CompCHG.txt&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;base&nbsp;of&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;given&nbsp;gaussian&nbsp;ONIOM&nbsp;input&nbsp;file.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.g.&nbsp;gaussianinput_CompCHG.txt&nbsp;will&nbsp;be&nbsp;generated&nbsp;from&nbsp;gaussianinput.gjf<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please&nbsp;note&nbsp;that&nbsp;depending&nbsp;on&nbsp;which&nbsp;mode&nbsp;is&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;either&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;or&nbsp;Gaussian&nbsp;ONIOM&nbsp;log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file&nbsp;is&nbsp;needed.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-h<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;full&nbsp;ONIOMRESP&nbsp;documentation&nbsp;via&nbsp;perldoc.&nbsp;Can&nbsp;not<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;be&nbsp;used&nbsp;with&nbsp;other&nbsp;options.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run&nbsp;in&nbsp;quiet&nbsp;mode&nbsp;and&nbsp;do&nbsp;not&nbsp;print&nbsp;progress&nbsp;messages.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-g&nbsp;Gaussian_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;file.&nbsp;This&nbsp;file&nbsp;can&nbsp;be&nbsp;either&nbsp;an&nbsp;ONIOM&nbsp;input<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file&nbsp;or&nbsp;a&nbsp;general&nbsp;log&nbsp;file&nbsp;depending&nbsp;on&nbsp;the&nbsp;-m&nbsp;flag.&nbsp;For<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-m1,&nbsp;an&nbsp;ONIOM&nbsp;log&nbsp;file&nbsp;will&nbsp;be&nbsp;used&nbsp;to&nbsp;generate&nbsp;an&nbsp;ESP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;single&nbsp;point&nbsp;calculation&nbsp;job&nbsp;input&nbsp;file.&nbsp;For&nbsp;-m2,&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;log&nbsp;file&nbsp;will&nbsp;be&nbsp;used&nbsp;to&nbsp;generate&nbsp;a&nbsp;RESP&nbsp;input<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file.&nbsp;For&nbsp;-m3,&nbsp;an&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;will&nbsp;be&nbsp;used&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generate&nbsp;a&nbsp;new&nbsp;input&nbsp;file&nbsp;with&nbsp;new&nbsp;charges&nbsp;on&nbsp;the&nbsp;QM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atoms.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-o&nbsp;Output_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Output&nbsp;file.&nbsp;This&nbsp;file&nbsp;can&nbsp;be&nbsp;either&nbsp;a&nbsp;Gaussian&nbsp;or&nbsp;RESP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-#&nbsp;number&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;number&nbsp;represents&nbsp;capping&nbsp;hydrogen&nbsp;atoms&nbsp;in&nbsp;the&nbsp;given<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;log&nbsp;file&nbsp;(from&nbsp;ESP&nbsp;calculation).&nbsp;With&nbsp;this<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option,&nbsp;additional&nbsp;input&nbsp;will&nbsp;be&nbsp;added&nbsp;in&nbsp;a&nbsp;RESP&nbsp;input<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file&nbsp;to&nbsp;add&nbsp;zero&nbsp;charge&nbsp;constraint&nbsp;on&nbsp;capping&nbsp;hydrogen<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atoms.&nbsp;The&nbsp;capping&nbsp;hydrogens&nbsp;are&nbsp;assumed&nbsp;to&nbsp;be&nbsp;the&nbsp;last<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atoms&nbsp;listed&nbsp;in&nbsp;the&nbsp;coordinates.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-mid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Used&nbsp;in&nbsp;mode&nbsp;1.&nbsp;When&nbsp;set,&nbsp;the&nbsp;middle&nbsp;layer&nbsp;(instead&nbsp;of<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;high&nbsp;layer)&nbsp;of&nbsp;a&nbsp;three-layer&nbsp;ONIOM&nbsp;job&nbsp;will&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracted&nbsp;with&nbsp;link&nbsp;atoms&nbsp;for&nbsp;further&nbsp;(RESP)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;calculations.&nbsp;By&nbsp;default&nbsp;the&nbsp;high&nbsp;layer&nbsp;(usually&nbsp;QM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;region)&nbsp;will&nbsp;be&nbsp;extracted&nbsp;with&nbsp;link&nbsp;atoms.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-s&nbsp;step_number&nbsp;&nbsp;When&nbsp;an&nbsp;optimization&nbsp;ONIOM&nbsp;log&nbsp;file&nbsp;is&nbsp;given,&nbsp;user&nbsp;can<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;choose&nbsp;the&nbsp;structure&nbsp;along&nbsp;the&nbsp;optimization&nbsp;path&nbsp;that<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;will&nbsp;be&nbsp;used&nbsp;for&nbsp;the&nbsp;RESP&nbsp;charge&nbsp;fitting.&nbsp;Default&nbsp;is&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;last&nbsp;geometry.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-c&nbsp;charge_compare_file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Charge&nbsp;comparison&nbsp;file.&nbsp;It&nbsp;will&nbsp;display&nbsp;old&nbsp;and&nbsp;new<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;charges&nbsp;together&nbsp;for&nbsp;comparison&nbsp;purpose.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-qin&nbsp;charge_qout_file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Charge&nbsp;file&nbsp;that&nbsp;contains&nbsp;all&nbsp;the&nbsp;partial&nbsp;charges.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-p&nbsp;map_file&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;map_file&nbsp;builds&nbsp;the&nbsp;mapping&nbsp;relationship&nbsp;between&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atoms&nbsp;in&nbsp;the&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;and&nbsp;the&nbsp;atoms&nbsp;in&nbsp;the&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;partial&nbsp;charge&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When&nbsp;this&nbsp;file&nbsp;is&nbsp;provided,&nbsp;ONIOMRESP&nbsp;will&nbsp;take&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;charge&nbsp;of&nbsp;each&nbsp;atom&nbsp;in&nbsp;a&nbsp;given&nbsp;charge&nbsp;file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;charge_qout_file&nbsp;and&nbsp;assign&nbsp;it&nbsp;to&nbsp;its&nbsp;corresponding<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;atom.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3450&nbsp;...&nbsp;3459&nbsp;3582&nbsp;3583&nbsp;3584&nbsp;3585<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Partial&nbsp;charge&nbsp;1&nbsp;in&nbsp;charge_qout_file&nbsp;will&nbsp;be&nbsp;assigned&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atom&nbsp;3450&nbsp;in&nbsp;the&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;"..."&nbsp;means&nbsp;partial<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;charges&nbsp;of&nbsp;atoms&nbsp;1&nbsp;through&nbsp;10&nbsp;in&nbsp;the&nbsp;charge&nbsp;file&nbsp;will&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assigned&nbsp;to&nbsp;atoms&nbsp;3450&nbsp;through&nbsp;3459&nbsp;in&nbsp;ONIOM&nbsp;input&nbsp;file.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;option&nbsp;saves&nbsp;typing&nbsp;time.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;this&nbsp;file&nbsp;is&nbsp;not&nbsp;provided,&nbsp;ONIOMRESP&nbsp;will&nbsp;just&nbsp;take<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;partial&nbsp;charge&nbsp;of&nbsp;each&nbsp;atom&nbsp;from&nbsp;the&nbsp;partial&nbsp;charge<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file&nbsp;and&nbsp;assign&nbsp;it&nbsp;to&nbsp;the&nbsp;QM&nbsp;atom&nbsp;in&nbsp;the&nbsp;ONIOM&nbsp;input<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file&nbsp;in&nbsp;sequence.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-list&nbsp;atom_list_file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;File&nbsp;contains&nbsp;the&nbsp;list&nbsp;of&nbsp;atoms&nbsp;that&nbsp;need&nbsp;to&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracted&nbsp;from&nbsp;the&nbsp;given&nbsp;ONIOM&nbsp;log&nbsp;file&nbsp;for&nbsp;the&nbsp;ESP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;charge&nbsp;calculation.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When&nbsp;this&nbsp;file&nbsp;is&nbsp;provided,&nbsp;ONIOMRESP&nbsp;will&nbsp;extract<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;corresponding&nbsp;atoms&nbsp;from&nbsp;the&nbsp;given&nbsp;ONIOM&nbsp;log&nbsp;file&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;write&nbsp;them&nbsp;to&nbsp;a&nbsp;Gaussian&nbsp;input&nbsp;file&nbsp;for&nbsp;the&nbsp;ESP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;calculation.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Format:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AtomNumber<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AtomNumber&nbsp;LinkHostNumber<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AtomNumber&nbsp;LinkHostNumber&nbsp;ScalingFactor<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AtomNumber&nbsp;LinkHostNumber&nbsp;ScalingFactor&nbsp;Element<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;"AtomNumber&nbsp;LinkHostNumber"&nbsp;input,&nbsp;a&nbsp;hydrogen&nbsp;atom<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;will&nbsp;be&nbsp;created&nbsp;as&nbsp;a&nbsp;link&nbsp;atom&nbsp;using&nbsp;a&nbsp;default&nbsp;scaling<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factor&nbsp;(0.723886,&nbsp;which&nbsp;is&nbsp;for&nbsp;a&nbsp;C-H&nbsp;bond&nbsp;scaled&nbsp;from&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C-C&nbsp;bond)&nbsp;based&nbsp;on&nbsp;coordinates&nbsp;of&nbsp;AtomNumber&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LinkHostNumber.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;"AtomNumber&nbsp;LinkHostNumber&nbsp;ScalingFactor"&nbsp;input,&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hydrogen&nbsp;atom&nbsp;will&nbsp;be&nbsp;created&nbsp;as&nbsp;link&nbsp;using&nbsp;the&nbsp;given<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sacling&nbsp;factor&nbsp;based&nbsp;on&nbsp;coordinates&nbsp;of&nbsp;AtomNumber&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LinkHostNumber.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;"AtomNumber&nbsp;LinkHostNumber&nbsp;ScalingFactor&nbsp;Element"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input,&nbsp;a&nbsp;given&nbsp;Element&nbsp;atom&nbsp;will&nbsp;be&nbsp;created&nbsp;as&nbsp;a&nbsp;link<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atom&nbsp;using&nbsp;the&nbsp;given&nbsp;scaling&nbsp;factor&nbsp;based&nbsp;on&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coordinates&nbsp;of&nbsp;AtomNumber&nbsp;and&nbsp;LinkHostNumber.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3450&nbsp;...&nbsp;3459&nbsp;3582&nbsp;3590&nbsp;3583&nbsp;3584&nbsp;3587&nbsp;0.761575&nbsp;H&nbsp;3585<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4380&nbsp;...&nbsp;4390&nbsp;4391&nbsp;4392&nbsp;4399&nbsp;0.761575&nbsp;4393&nbsp;4394<br>
+&nbsp;<br>
+EXAMPLES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Called&nbsp;without&nbsp;any&nbsp;parameters,&nbsp;ONIOMRESP&nbsp;will&nbsp;display&nbsp;usage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information.&nbsp;If&nbsp;-h&nbsp;or&nbsp;--help&nbsp;is&nbsp;passed,&nbsp;then&nbsp;the&nbsp;full&nbsp;ONIOMRESP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentation&nbsp;is&nbsp;displayed&nbsp;via&nbsp;perldoc.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py&nbsp;-m1&nbsp;-g&nbsp;foo.log&nbsp;-o&nbsp;foo_4ESP.in<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOMRESP&nbsp;reads&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;log&nbsp;file&nbsp;foo.log,&nbsp;then&nbsp;creates&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;QM&nbsp;single&nbsp;point&nbsp;calculation&nbsp;file&nbsp;named&nbsp;foo_4ESP.in&nbsp;for&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;electrostatic&nbsp;potential&nbsp;calculation.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py&nbsp;-m2&nbsp;-g&nbsp;foo.log&nbsp;-#&nbsp;3&nbsp;-o&nbsp;fooRESP.in<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOMRESP&nbsp;reads&nbsp;foo.log,&nbsp;then&nbsp;creates&nbsp;a&nbsp;RESP&nbsp;input&nbsp;file&nbsp;named<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fooRESP.in.&nbsp;The&nbsp;last&nbsp;three&nbsp;atoms&nbsp;will&nbsp;be&nbsp;treated&nbsp;as&nbsp;capping&nbsp;atoms<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with&nbsp;zero&nbsp;partial&nbsp;charge&nbsp;constraints.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomresp.py&nbsp;-m3&nbsp;-g&nbsp;foo.gjf&nbsp;-qin&nbsp;fooRESP.qout&nbsp;-o&nbsp;fooNEWchg.gjf&nbsp;-c&nbsp;fooOldNewchg.txt<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOMRESP&nbsp;reads&nbsp;foo.gjf&nbsp;and&nbsp;fooRESP.qout,&nbsp;then&nbsp;takes&nbsp;charges&nbsp;from<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fooRESP.qout,&nbsp;assigns&nbsp;them&nbsp;to&nbsp;the&nbsp;QM&nbsp;atoms&nbsp;in&nbsp;foo.gjf,&nbsp;and&nbsp;saves<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fooNEWchg.gjf&nbsp;with&nbsp;new&nbsp;RESP&nbsp;charges&nbsp;on&nbsp;QM&nbsp;atoms.&nbsp;The&nbsp;old&nbsp;and&nbsp;new<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;charges&nbsp;are&nbsp;listed&nbsp;together&nbsp;in&nbsp;fooOldNewchg.txt&nbsp;for&nbsp;the&nbsp;user's<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference.<br>
+&nbsp;<br>
+NOTES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOMRESP<br>
+&nbsp;<br>
+VERSION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.0.0<br>
+&nbsp;<br>
+AUTHOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zerui&nbsp;"Jerry"&nbsp;Ma,&nbsp;&lt;jerryma@smu.edu&gt;<br>
+&nbsp;<br>
+COPYRIGHT<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;(c)&nbsp;2009~2010&nbsp;by&nbsp;Peng&nbsp;Tao</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = []</td></tr></table><p>
+<table class="section">
+<tr class="decor author-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Author</strong></td></tr>
+    
+<tr><td class="decor author-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Zerui&nbsp;Ma&nbsp;&lt;jerryma@smu.edu&gt;</td></tr></table><p>
+<table class="section">
+<tr class="decor credits-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Credits</strong></td></tr>
+    
+<tr><td class="decor credits-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><br>
+Peng&nbsp;Tao,&nbsp;for&nbsp;the&nbsp;TAO&nbsp;package&nbsp;and&nbsp;tasking&nbsp;me&nbsp;to&nbsp;translate&nbsp;the&nbsp;package&nbsp;from&nbsp;PERL&nbsp;into&nbsp;Python.<br>
+Larry&nbsp;Wall,&nbsp;for&nbsp;the&nbsp;first&nbsp;postmodern&nbsp;computer&nbsp;language.<br>
+Guido&nbsp;van&nbsp;Rossum,&nbsp;for&nbsp;an&nbsp;excellent&nbsp;programming&nbsp;language.<br>
+</td></tr></table>
+</body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module taopackage.chargesum</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="taopackage.html" class="white">taopackage</a>.chargesum</strong> (version 2.0.0, 07-31-2025)</td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/chargesum.py">/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/chargesum.py</a></td></tr></table>
+    <p><span class="code">NAME<br>
+&nbsp;&nbsp;&nbsp;&nbsp;CHARGESUM&nbsp;-&nbsp;Provides&nbsp;a&nbsp;summary&nbsp;of&nbsp;the&nbsp;partial&nbsp;charge&nbsp;information&nbsp;for&nbsp;an<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;output&nbsp;or&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+SYNOPSIS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;chargesum.py&nbsp;[&nbsp;-d?&nbsp;(?:0~3)&nbsp;]&nbsp;[&nbsp;-g&nbsp;Gaussian_ONIOM_file&nbsp;]&nbsp;[&nbsp;-h&nbsp;]&nbsp;[&nbsp;-q&nbsp;]&nbsp;[&nbsp;-r<br>
+&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;<br>
+DESCRIPTION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;program&nbsp;provides&nbsp;a&nbsp;summary&nbsp;of&nbsp;the&nbsp;partial&nbsp;charge&nbsp;information&nbsp;for&nbsp;an<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;output&nbsp;or&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+OPTIONS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Command&nbsp;line&nbsp;option&nbsp;specifications&nbsp;are&nbsp;processed&nbsp;from&nbsp;left&nbsp;to&nbsp;right&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;may&nbsp;be&nbsp;specified&nbsp;more&nbsp;than&nbsp;once.&nbsp;If&nbsp;conflicting&nbsp;options&nbsp;are&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;later&nbsp;specifications&nbsp;override&nbsp;earlier&nbsp;ones.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-d?&nbsp;(?:0~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn&nbsp;on&nbsp;debug&nbsp;printing.&nbsp;The&nbsp;printing&nbsp;level&nbsp;can&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controlled&nbsp;by&nbsp;a&nbsp;given&nbsp;number.&nbsp;The&nbsp;larger&nbsp;the&nbsp;number,&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;information&nbsp;will&nbsp;be&nbsp;printed&nbsp;when&nbsp;program&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-g&nbsp;Gaussian_ONIOM_file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;ONIOM&nbsp;file,&nbsp;either&nbsp;input&nbsp;or&nbsp;output&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-h<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;full&nbsp;CHARGESUM&nbsp;documentation&nbsp;via&nbsp;perldoc.&nbsp;Cannot<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;be&nbsp;used&nbsp;with&nbsp;other&nbsp;options.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run&nbsp;in&nbsp;quiet&nbsp;mode&nbsp;and&nbsp;do&nbsp;not&nbsp;print&nbsp;progress&nbsp;messages.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-r&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When&nbsp;used,&nbsp;all&nbsp;raw&nbsp;values&nbsp;from&nbsp;the&nbsp;Gaussian&nbsp;file&nbsp;are<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;displayed.&nbsp;By&nbsp;default,&nbsp;energies&nbsp;are&nbsp;displayed&nbsp;with&nbsp;up&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;six&nbsp;decimal&nbsp;places.&nbsp;Dipole&nbsp;moments&nbsp;are&nbsp;displayed&nbsp;with&nbsp;up<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;four&nbsp;decimal&nbsp;places.&nbsp;Partial&nbsp;charges&nbsp;are&nbsp;displayed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with&nbsp;up&nbsp;to&nbsp;six&nbsp;decimal&nbsp;places.<br>
+&nbsp;<br>
+EXAMPLES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;chargesum.py<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Called&nbsp;without&nbsp;any&nbsp;parameters,&nbsp;CHARGESUM&nbsp;will&nbsp;display&nbsp;usage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information.&nbsp;If&nbsp;-h&nbsp;or&nbsp;--help&nbsp;is&nbsp;passed,&nbsp;then&nbsp;the&nbsp;full&nbsp;CHARGESUM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentation&nbsp;is&nbsp;displayed&nbsp;via&nbsp;perldoc.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;chargesum.py&nbsp;-g&nbsp;foo.gjf<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHARGESUM&nbsp;reads&nbsp;foo.gif,&nbsp;then&nbsp;sums&nbsp;the&nbsp;total&nbsp;partial&nbsp;charges&nbsp;of&nbsp;each<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;layer&nbsp;of&nbsp;the&nbsp;ONIOM&nbsp;calculation.<br>
+&nbsp;<br>
+NOTES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;CHARGESUM&nbsp;can&nbsp;treat&nbsp;both&nbsp;two-layer&nbsp;and&nbsp;three-layer&nbsp;ONIOM&nbsp;calculations.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Please&nbsp;interpret&nbsp;results&nbsp;based&nbsp;on&nbsp;the&nbsp;setup&nbsp;of&nbsp;your&nbsp;system.<br>
+&nbsp;<br>
+VERSION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.0.0<br>
+&nbsp;<br>
+AUTHOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zerui&nbsp;"Jerry"&nbsp;Ma,&nbsp;&lt;jerryma@smu.edu&gt;<br>
+&nbsp;<br>
+COPYRIGHT<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;(c)&nbsp;2009~2010&nbsp;by&nbsp;Peng&nbsp;Tao</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = []</td></tr></table><p>
+<table class="section">
+<tr class="decor author-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Author</strong></td></tr>
+    
+<tr><td class="decor author-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Zerui&nbsp;Ma&nbsp;&lt;jerryma@smu.edu&gt;</td></tr></table><p>
+<table class="section">
+<tr class="decor credits-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Credits</strong></td></tr>
+    
+<tr><td class="decor credits-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><br>
+Peng&nbsp;Tao,&nbsp;for&nbsp;the&nbsp;TAO&nbsp;package&nbsp;and&nbsp;tasking&nbsp;me&nbsp;to&nbsp;translate&nbsp;the&nbsp;package&nbsp;from&nbsp;PERL&nbsp;into&nbsp;Python.<br>
+Larry&nbsp;Wall,&nbsp;for&nbsp;the&nbsp;first&nbsp;postmodern&nbsp;computer&nbsp;language.<br>
+Guido&nbsp;van&nbsp;Rossum,&nbsp;for&nbsp;an&nbsp;excellent&nbsp;programming&nbsp;language.<br>
+</td></tr></table>
+</body></html>

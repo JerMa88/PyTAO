@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module taopackage.transgeom</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="taopackage.html" class="white">taopackage</a>.transgeom</strong> (version 2.0.0, 07-31-2025)</td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/transgeom.py">/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/transgeom.py</a></td></tr></table>
+    <p><span class="code">NAME<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TRANSGEOM&nbsp;-&nbsp;Transfers&nbsp;optimized&nbsp;geometry&nbsp;from&nbsp;a&nbsp;model&nbsp;system&nbsp;to&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;production&nbsp;run&nbsp;input<br>
+&nbsp;<br>
+SYNOPSIS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;transgeom.py&nbsp;[&nbsp;-d?&nbsp;(?:0~3)&nbsp;]&nbsp;[&nbsp;-h&nbsp;]&nbsp;[&nbsp;-q&nbsp;]&nbsp;[&nbsp;-atmp&nbsp;]&nbsp;[&nbsp;-atmtypp&nbsp;]&nbsp;[&nbsp;-chgp&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;-coordp&nbsp;]&nbsp;[&nbsp;-layerp&nbsp;]&nbsp;[&nbsp;-movep&nbsp;]&nbsp;[&nbsp;-t&nbsp;tolerance&nbsp;]&nbsp;filename<br>
+&nbsp;<br>
+DESCRIPTION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;program&nbsp;extracts&nbsp;the&nbsp;atomic&nbsp;setup&nbsp;information&nbsp;from&nbsp;calculations&nbsp;of<br>
+&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;model&nbsp;system&nbsp;and&nbsp;prepares&nbsp;a&nbsp;production&nbsp;run&nbsp;input<br>
+&nbsp;<br>
+OPTIONS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Command&nbsp;line&nbsp;option&nbsp;specifications&nbsp;are&nbsp;processed&nbsp;from&nbsp;left&nbsp;to&nbsp;right&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;may&nbsp;be&nbsp;specified&nbsp;more&nbsp;than&nbsp;once.&nbsp;If&nbsp;conflicting&nbsp;options&nbsp;are&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;later&nbsp;specifications&nbsp;override&nbsp;earlier&nbsp;ones.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-d?&nbsp;(?:0~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn&nbsp;on&nbsp;debug&nbsp;printing.&nbsp;The&nbsp;printing&nbsp;level&nbsp;can&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controlled&nbsp;by&nbsp;a&nbsp;given&nbsp;number.&nbsp;The&nbsp;larger&nbsp;the&nbsp;number,&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;information&nbsp;will&nbsp;be&nbsp;printed&nbsp;when&nbsp;the&nbsp;program&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-h<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;full&nbsp;TRANSGEOM&nbsp;documentation&nbsp;via&nbsp;perldoc.&nbsp;Cannot<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;be&nbsp;used&nbsp;with&nbsp;other&nbsp;options.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run&nbsp;in&nbsp;quiet&nbsp;mode&nbsp;and&nbsp;do&nbsp;not&nbsp;print&nbsp;progress&nbsp;messages.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-atmp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;set,&nbsp;use&nbsp;the&nbsp;element&nbsp;information&nbsp;from&nbsp;the&nbsp;production<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;Default&nbsp;uses&nbsp;model&nbsp;system&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-atmtypp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;set,&nbsp;use&nbsp;the&nbsp;atom&nbsp;type&nbsp;information&nbsp;from&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;production&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;Default&nbsp;uses&nbsp;model&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-chgp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;set,&nbsp;use&nbsp;the&nbsp;partial&nbsp;charges&nbsp;information&nbsp;from&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;production&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;Default&nbsp;uses&nbsp;model&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-coordp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;set,&nbsp;use&nbsp;the&nbsp;coordinate&nbsp;information&nbsp;from&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;production&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;Default&nbsp;uses&nbsp;model&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-movep&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;set,&nbsp;use&nbsp;the&nbsp;move&nbsp;flag&nbsp;information&nbsp;from&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;production&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;Default&nbsp;uses&nbsp;model&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-layerp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;set,&nbsp;use&nbsp;the&nbsp;layer&nbsp;setup&nbsp;information&nbsp;from&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;production&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;Default&nbsp;uses&nbsp;model&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-t&nbsp;tolerance&nbsp;&nbsp;&nbsp;&nbsp;Tolerance&nbsp;to&nbsp;decide&nbsp;if&nbsp;an&nbsp;atom&nbsp;has&nbsp;been&nbsp;moved&nbsp;during&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimization.&nbsp;Default&nbsp;is&nbsp;0.00001;<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;filename<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Format:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Modelgjf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;name&nbsp;for&nbsp;model&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Modelonb&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;ONB&nbsp;file&nbsp;for&nbsp;model&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Productiongjf&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;name&nbsp;for&nbsp;production&nbsp;run&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Productiononb&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;ONB&nbsp;file&nbsp;for&nbsp;production&nbsp;run&nbsp;system<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Productioninput&nbsp;&nbsp;New&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;for&nbsp;production&nbsp;run&nbsp;system&nbsp;(Default&nbsp;is&nbsp;Prod_ONIOM_NEW.gjf)<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;These&nbsp;files&nbsp;can&nbsp;be&nbsp;specified&nbsp;in&nbsp;any&nbsp;order.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;parameter&nbsp;filename&nbsp;must&nbsp;be&nbsp;the&nbsp;last&nbsp;command&nbsp;line<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;argument&nbsp;when&nbsp;running&nbsp;transgeom.<br>
+&nbsp;<br>
+EXAMPLES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;transgeom.py<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Called&nbsp;without&nbsp;any&nbsp;parameters,&nbsp;TRANSGEOM&nbsp;will&nbsp;display&nbsp;usage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information.&nbsp;If&nbsp;-h&nbsp;or&nbsp;--help&nbsp;is&nbsp;passed,&nbsp;then&nbsp;the&nbsp;full&nbsp;TRANSGEOM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentation&nbsp;is&nbsp;displayed&nbsp;via&nbsp;perldoc.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;transgeom.py&nbsp;foo.in<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRANSGEOM&nbsp;reads&nbsp;foo.in,&nbsp;then&nbsp;creates&nbsp;a&nbsp;production&nbsp;run&nbsp;input.&nbsp;Please<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;note&nbsp;that&nbsp;there&nbsp;is&nbsp;no&nbsp;flag&nbsp;needed&nbsp;before&nbsp;setup&nbsp;file&nbsp;name&nbsp;in&nbsp;command<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;line.&nbsp;Sample&nbsp;foo.in&nbsp;Modelgjf&nbsp;ONIOMmodelinput.gjf&nbsp;Modelonb<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOMmodelinput.onb&nbsp;Productiongjf&nbsp;ONIOMproductioninput.gjf<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Productiononb&nbsp;ONIOMproductioninput.onb&nbsp;Productioninput<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOMproductioninputwithmodelgeom.gjf<br>
+&nbsp;<br>
+NOTES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;model&nbsp;system&nbsp;is&nbsp;not&nbsp;necessary&nbsp;smaller&nbsp;than&nbsp;the&nbsp;production&nbsp;system.&nbsp;A<br>
+&nbsp;&nbsp;&nbsp;&nbsp;full&nbsp;protein&nbsp;model&nbsp;can&nbsp;be&nbsp;used&nbsp;as&nbsp;a&nbsp;model&nbsp;system,&nbsp;and&nbsp;a&nbsp;reduced&nbsp;size<br>
+&nbsp;&nbsp;&nbsp;&nbsp;model&nbsp;for&nbsp;the&nbsp;same&nbsp;protein&nbsp;can&nbsp;be&nbsp;used&nbsp;as&nbsp;the&nbsp;production&nbsp;system.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TRANSGEOM&nbsp;will&nbsp;extract&nbsp;corresponding&nbsp;portion&nbsp;of&nbsp;the&nbsp;geometry&nbsp;from&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;full&nbsp;size&nbsp;model&nbsp;and&nbsp;build&nbsp;a&nbsp;partial&nbsp;model.<br>
+&nbsp;<br>
+VERSION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.0.0<br>
+&nbsp;<br>
+AUTHOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zerui&nbsp;"Jerry"&nbsp;Ma,&nbsp;&lt;jerryma@smu.edu&gt;<br>
+&nbsp;<br>
+COPYRIGHT<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;(c)&nbsp;2009~2010&nbsp;by&nbsp;Peng&nbsp;Tao</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = []</td></tr></table><p>
+<table class="section">
+<tr class="decor author-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Author</strong></td></tr>
+    
+<tr><td class="decor author-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Zerui&nbsp;Ma&nbsp;&lt;jerryma@smu.edu&gt;</td></tr></table><p>
+<table class="section">
+<tr class="decor credits-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Credits</strong></td></tr>
+    
+<tr><td class="decor credits-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><br>
+Peng&nbsp;Tao,&nbsp;for&nbsp;the&nbsp;TAO&nbsp;package&nbsp;and&nbsp;tasking&nbsp;me&nbsp;to&nbsp;translate&nbsp;the&nbsp;package&nbsp;from&nbsp;PERL&nbsp;into&nbsp;Python.<br>
+Larry&nbsp;Wall,&nbsp;for&nbsp;the&nbsp;first&nbsp;postmodern&nbsp;computer&nbsp;language.<br>
+Guido&nbsp;van&nbsp;Rossum,&nbsp;for&nbsp;an&nbsp;excellent&nbsp;programming&nbsp;language.<br>
+</td></tr></table>
+</body></html>

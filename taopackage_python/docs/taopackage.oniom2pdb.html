@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module taopackage.oniom2pdb</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="taopackage.html" class="white">taopackage</a>.oniom2pdb</strong> (version 2.0.0, 07-31-2025)</td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/oniom2pdb.py">/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/oniom2pdb.py</a></td></tr></table>
+    <p><span class="code">NAME<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM2PDB&nbsp;-&nbsp;Generates&nbsp;a&nbsp;PDB&nbsp;file&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;file&nbsp;(input&nbsp;or<br>
+&nbsp;&nbsp;&nbsp;&nbsp;output&nbsp;file)<br>
+&nbsp;<br>
+SYNOPSIS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniom2pdb.py&nbsp;[&nbsp;-d?&nbsp;(?:0~3)&nbsp;]&nbsp;[&nbsp;-e&nbsp;]&nbsp;[&nbsp;-ed&nbsp;number&nbsp;]&nbsp;[&nbsp;-g&nbsp;Gaussian_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;[&nbsp;-h&nbsp;]&nbsp;[&nbsp;-n&nbsp;step_number&nbsp;]&nbsp;[&nbsp;-o&nbsp;output_PDB_file_name&nbsp;]&nbsp;[&nbsp;-p&nbsp;value&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[-pdb&nbsp;PDB_file_name&nbsp;]&nbsp;[&nbsp;-q&nbsp;]&nbsp;[&nbsp;-w&nbsp;]<br>
+&nbsp;<br>
+DESCRIPTION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;program&nbsp;generates&nbsp;a&nbsp;PDB&nbsp;file&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;input&nbsp;or&nbsp;log&nbsp;file.<br>
+&nbsp;<br>
+OPTIONS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Command&nbsp;line&nbsp;option&nbsp;specifications&nbsp;are&nbsp;processed&nbsp;from&nbsp;left&nbsp;to&nbsp;right&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;may&nbsp;be&nbsp;specified&nbsp;more&nbsp;than&nbsp;once.&nbsp;If&nbsp;conflicting&nbsp;options&nbsp;are&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;later&nbsp;specifications&nbsp;override&nbsp;earlier&nbsp;ones.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-d?&nbsp;(?:0~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn&nbsp;on&nbsp;debug&nbsp;printing.&nbsp;The&nbsp;printing&nbsp;level&nbsp;can&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controlled&nbsp;by&nbsp;a&nbsp;given&nbsp;number.&nbsp;The&nbsp;larger&nbsp;the&nbsp;number,&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;information&nbsp;will&nbsp;be&nbsp;printed&nbsp;when&nbsp;the&nbsp;program&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-e&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When&nbsp;used,&nbsp;the&nbsp;partial&nbsp;charge&nbsp;of&nbsp;each&nbsp;atom&nbsp;in&nbsp;the&nbsp;ONIOM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file&nbsp;will&nbsp;be&nbsp;appended&nbsp;to&nbsp;the&nbsp;end&nbsp;of&nbsp;each&nbsp;line&nbsp;in&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output&nbsp;PDB&nbsp;file<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-ed&nbsp;number&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Defines&nbsp;the&nbsp;number&nbsp;of&nbsp;decimal&nbsp;places&nbsp;used&nbsp;for&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;partial&nbsp;charges&nbsp;in&nbsp;the&nbsp;output&nbsp;PDB&nbsp;file.&nbsp;Default&nbsp;is&nbsp;2.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-g&nbsp;Gaussian_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;file.&nbsp;Can&nbsp;be&nbsp;either&nbsp;an&nbsp;input&nbsp;file&nbsp;or&nbsp;log&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-h<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;full&nbsp;ONIOM2PDB&nbsp;documentation&nbsp;via&nbsp;perldoc.&nbsp;Cannot<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;be&nbsp;used&nbsp;with&nbsp;other&nbsp;options.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-n&nbsp;step_number&nbsp;&nbsp;Step&nbsp;number.&nbsp;When&nbsp;a&nbsp;given&nbsp;log&nbsp;file&nbsp;is&nbsp;from&nbsp;an<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimization&nbsp;job,&nbsp;the&nbsp;user&nbsp;can&nbsp;choose&nbsp;which&nbsp;step&nbsp;along<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;optimization&nbsp;path&nbsp;is&nbsp;used&nbsp;to&nbsp;generate&nbsp;the&nbsp;new&nbsp;PDB<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-o&nbsp;output_PDB_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Output&nbsp;PDB&nbsp;file.&nbsp;Default&nbsp;name&nbsp;is&nbsp;Gaussian_file_name.pdb.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;example,&nbsp;if&nbsp;X.log&nbsp;is&nbsp;Gaussian_file_name,&nbsp;the&nbsp;default<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output&nbsp;PDB&nbsp;file&nbsp;name&nbsp;is&nbsp;X.log.pdb.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-p&nbsp;value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Write&nbsp;value&nbsp;as&nbsp;the&nbsp;occupancy&nbsp;for&nbsp;each&nbsp;atom&nbsp;in&nbsp;the&nbsp;output<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PDB&nbsp;file.&nbsp;If&nbsp;this&nbsp;flag&nbsp;is&nbsp;not&nbsp;set,&nbsp;the&nbsp;occupancy&nbsp;from<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&nbsp;PDB&nbsp;file&nbsp;(if&nbsp;there&nbsp;is&nbsp;any)&nbsp;will&nbsp;be&nbsp;kept.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-pdb&nbsp;PDB_file_name<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Template&nbsp;PDB&nbsp;file.&nbsp;This&nbsp;file&nbsp;will&nbsp;be&nbsp;used&nbsp;as&nbsp;a&nbsp;template<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;generate&nbsp;the&nbsp;new&nbsp;PDB&nbsp;file&nbsp;with&nbsp;the&nbsp;coordinates&nbsp;from<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;given&nbsp;Gaussian&nbsp;job&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run&nbsp;in&nbsp;quiet&nbsp;mode&nbsp;and&nbsp;do&nbsp;not&nbsp;print&nbsp;progress&nbsp;messages.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-w&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;set,&nbsp;all&nbsp;the&nbsp;non-coordinate&nbsp;lines&nbsp;(not&nbsp;beginning&nbsp;with<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ATOM&nbsp;or&nbsp;HETATM)&nbsp;will&nbsp;be&nbsp;kept&nbsp;in&nbsp;the&nbsp;output&nbsp;pdb&nbsp;file.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Otherwise,&nbsp;the&nbsp;ouput&nbsp;pdb&nbsp;file&nbsp;will&nbsp;contain&nbsp;coordinate<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lines&nbsp;only.<br>
+&nbsp;<br>
+EXAMPLES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniom2pdb.py<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Called&nbsp;without&nbsp;any&nbsp;parameters,&nbsp;ONIOM2PDB&nbsp;will&nbsp;display&nbsp;usage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information.&nbsp;If&nbsp;-h&nbsp;or&nbsp;--help&nbsp;is&nbsp;passed,&nbsp;then&nbsp;the&nbsp;full&nbsp;ONIOM2PDB<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentation&nbsp;is&nbsp;displayed&nbsp;via&nbsp;perldoc.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniom2pdb.py&nbsp;-w&nbsp;-g&nbsp;foo.gjf&nbsp;-pdb&nbsp;T.pdb&nbsp;-o&nbsp;foo.pdb<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM2PDB&nbsp;reads&nbsp;foo.gjf,&nbsp;then&nbsp;creates&nbsp;a&nbsp;PDB&nbsp;file&nbsp;named&nbsp;foo.pdb&nbsp;using<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T.pdb&nbsp;as&nbsp;a&nbsp;template.&nbsp;The&nbsp;-w&nbsp;flag&nbsp;tells&nbsp;ONIOM2PDB&nbsp;to&nbsp;keep&nbsp;all<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;non-coordinate&nbsp;lines&nbsp;from&nbsp;the&nbsp;template&nbsp;PDB&nbsp;when&nbsp;writing&nbsp;the&nbsp;new&nbsp;PDB<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniom2pdb.py&nbsp;-w&nbsp;-g&nbsp;foo.gjf&nbsp;-pdb&nbsp;T.pdb&nbsp;-o&nbsp;foo.pdb&nbsp;-e&nbsp;-ed&nbsp;3<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM2PDB&nbsp;reads&nbsp;foo.gjf,&nbsp;then&nbsp;creates&nbsp;a&nbsp;PDB&nbsp;file&nbsp;named&nbsp;foo.pdb&nbsp;using<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T.pdb&nbsp;as&nbsp;template.&nbsp;The&nbsp;-w&nbsp;flag&nbsp;tells&nbsp;ONIOM2PDB&nbsp;to&nbsp;keep&nbsp;all<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;non-coordinate&nbsp;lines&nbsp;from&nbsp;the&nbsp;template&nbsp;PDB&nbsp;when&nbsp;writing&nbsp;the&nbsp;new&nbsp;PDB<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file.&nbsp;Flag&nbsp;-e&nbsp;tells&nbsp;ONIOM2PDB&nbsp;to&nbsp;write&nbsp;out&nbsp;the&nbsp;partial&nbsp;charge&nbsp;in&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B&nbsp;factor&nbsp;position.&nbsp;Each&nbsp;partial&nbsp;charge&nbsp;has&nbsp;three&nbsp;decimal&nbsp;places&nbsp;(-ed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3).&nbsp;Since&nbsp;the&nbsp;-p&nbsp;flag&nbsp;is&nbsp;not&nbsp;used,&nbsp;occupancy&nbsp;values&nbsp;from&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&nbsp;PDB&nbsp;will&nbsp;be&nbsp;kept.&nbsp;If&nbsp;occupancy&nbsp;values&nbsp;are&nbsp;not&nbsp;available<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;the&nbsp;template&nbsp;PDB,&nbsp;a&nbsp;value&nbsp;of&nbsp;1.00&nbsp;will&nbsp;be&nbsp;used.<br>
+&nbsp;<br>
+NOTES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM2PDB<br>
+&nbsp;<br>
+VERSION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.0.0<br>
+&nbsp;<br>
+AUTHOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zerui&nbsp;"Jerry"&nbsp;Ma,&nbsp;&lt;jerryma@smu.edu&gt;<br>
+&nbsp;<br>
+COPYRIGHT<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;(c)&nbsp;2009~2010&nbsp;by&nbsp;Peng&nbsp;Tao</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = []</td></tr></table><p>
+<table class="section">
+<tr class="decor author-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Author</strong></td></tr>
+    
+<tr><td class="decor author-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Zerui&nbsp;Ma&nbsp;&lt;jerryma@smu.edu&gt;</td></tr></table><p>
+<table class="section">
+<tr class="decor credits-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Credits</strong></td></tr>
+    
+<tr><td class="decor credits-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><br>
+Peng&nbsp;Tao,&nbsp;for&nbsp;the&nbsp;TAO&nbsp;package&nbsp;and&nbsp;tasking&nbsp;me&nbsp;to&nbsp;translate&nbsp;the&nbsp;package&nbsp;from&nbsp;PERL&nbsp;into&nbsp;Python.<br>
+Larry&nbsp;Wall,&nbsp;for&nbsp;the&nbsp;first&nbsp;postmodern&nbsp;computer&nbsp;language.<br>
+Guido&nbsp;van&nbsp;Rossum,&nbsp;for&nbsp;an&nbsp;excellent&nbsp;programming&nbsp;language.<br>
+</td></tr></table>
+</body></html>

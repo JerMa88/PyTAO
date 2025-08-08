@@ -1,0 +1,6 @@
+Modelgjf         ../taoexamplefiles/03production/mmp2_partial_r_08_final_geom.gjf 
+Modelonb         ../taoexamplefiles/03production/mmp2_partial_r.gjf.onb
+Productiongjf    ../taoexamplefiles/03production/mmp2_full_r_05.gjf 
+Productiononb    ../taoexamplefiles/03production/mmp2_full_r.gjf.onb
+Productioninput  ../taoexamplefiles/03production/mmp2_full_r_06.gjf
+

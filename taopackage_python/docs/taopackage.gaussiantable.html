@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module taopackage.gaussiantable</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="taopackage.html" class="white">taopackage</a>.gaussiantable</strong> (version 2.0.0, 07-31-2025)</td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/gaussiantable.py">/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/gaussiantable.py</a></td></tr></table>
+    <p><span class="code">NAME<br>
+&nbsp;&nbsp;&nbsp;&nbsp;GAUSSIANTABLE&nbsp;-&nbsp;Generates&nbsp;a&nbsp;comparison&nbsp;table&nbsp;for&nbsp;given&nbsp;Gaussian&nbsp;log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;files.<br>
+&nbsp;<br>
+SYNOPSIS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;gaussiantable.py&nbsp;[&nbsp;-d?&nbsp;(?:1~3)&nbsp;]&nbsp;[&nbsp;-h&nbsp;]&nbsp;[&nbsp;-i&nbsp;input_file&nbsp;]&nbsp;[&nbsp;-o&nbsp;output_file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;[&nbsp;-q&nbsp;]&nbsp;[&nbsp;-r&nbsp;]<br>
+&nbsp;<br>
+DESCRIPTION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;program&nbsp;generates&nbsp;thermodynamic&nbsp;data&nbsp;based&nbsp;on&nbsp;the&nbsp;given&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;output&nbsp;file&nbsp;list.<br>
+&nbsp;<br>
+OPTIONS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Command&nbsp;line&nbsp;option&nbsp;specifications&nbsp;are&nbsp;processed&nbsp;from&nbsp;left&nbsp;to&nbsp;right&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;may&nbsp;be&nbsp;specified&nbsp;more&nbsp;than&nbsp;once.&nbsp;If&nbsp;conflicting&nbsp;options&nbsp;are&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;later&nbsp;specifications&nbsp;override&nbsp;earlier&nbsp;ones.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-d?&nbsp;(?:0~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn&nbsp;on&nbsp;debug&nbsp;printing.&nbsp;The&nbsp;printing&nbsp;level&nbsp;can&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controlled&nbsp;by&nbsp;a&nbsp;given&nbsp;number.&nbsp;The&nbsp;larger&nbsp;the&nbsp;number,&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;information&nbsp;will&nbsp;be&nbsp;printed&nbsp;when&nbsp;the&nbsp;program&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-h<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;usage&nbsp;information.&nbsp;Cannot&nbsp;be&nbsp;used&nbsp;with&nbsp;other<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;options.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-i&nbsp;input_file&nbsp;&nbsp;&nbsp;Input&nbsp;file.&nbsp;If&nbsp;not&nbsp;given,&nbsp;GAUSSIANTABLE&nbsp;will&nbsp;try&nbsp;to&nbsp;read<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;gtable.in&nbsp;(Default).<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-o&nbsp;output_file&nbsp;&nbsp;Output&nbsp;file,&nbsp;Default&nbsp;is&nbsp;gtable.out.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quiet&nbsp;mode&nbsp;with&nbsp;least&nbsp;output&nbsp;during&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-r&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When&nbsp;used,&nbsp;all&nbsp;raw&nbsp;values&nbsp;from&nbsp;the&nbsp;Gaussian&nbsp;file&nbsp;are<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;displayed.&nbsp;By&nbsp;default,&nbsp;energies&nbsp;are&nbsp;displayed&nbsp;with&nbsp;up&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;six&nbsp;decimal&nbsp;places.&nbsp;Dipole&nbsp;moments&nbsp;are&nbsp;displayed&nbsp;with&nbsp;up<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;four&nbsp;decimal&nbsp;places.&nbsp;Partial&nbsp;charges&nbsp;are&nbsp;displayed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with&nbsp;up&nbsp;to&nbsp;six&nbsp;decimal&nbsp;places.<br>
+&nbsp;<br>
+Input&nbsp;File&nbsp;Format<br>
+&nbsp;&nbsp;&nbsp;&nbsp;GAUSSIANTABLE&nbsp;can&nbsp;take&nbsp;one&nbsp;input&nbsp;file&nbsp;in&nbsp;text&nbsp;form.&nbsp;Here&nbsp;are&nbsp;rules&nbsp;for<br>
+&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;input&nbsp;file:&nbsp;all&nbsp;blank&nbsp;lines&nbsp;are&nbsp;ignored,&nbsp;all&nbsp;lines&nbsp;beginning&nbsp;with&nbsp;#<br>
+&nbsp;&nbsp;&nbsp;&nbsp;are&nbsp;ignored,&nbsp;and&nbsp;spaces&nbsp;before&nbsp;#&nbsp;are&nbsp;overlooked.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;log&nbsp;files&nbsp;are&nbsp;organized&nbsp;by&nbsp;blocks.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;format&nbsp;for&nbsp;each&nbsp;block&nbsp;looks&nbsp;like:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Label&gt;Sulfoxide&nbsp;Thiirane&nbsp;6-31G(d)&nbsp;ME&nbsp;&lt;/Label&gt;<br>
+&nbsp;&lt;ONIOM&gt;&nbsp;<br>
+&nbsp;File1&nbsp;<br>
+&nbsp;File2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(full&nbsp;path)&nbsp;<br>
+&nbsp;File3&nbsp;(full&nbsp;path)&nbsp;<br>
+&nbsp;&lt;/ONIOM&gt;<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Label&gt;&nbsp;and&nbsp;&lt;/Label&gt;&nbsp;need&nbsp;to&nbsp;be&nbsp;in&nbsp;the&nbsp;same&nbsp;line.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;GAUSSIANTABLE&nbsp;extracts&nbsp;Sulfoxide&nbsp;Thiirane&nbsp;6-31G(d)&nbsp;ME&nbsp;as&nbsp;the&nbsp;label&nbsp;for<br>
+&nbsp;&nbsp;&nbsp;&nbsp;this&nbsp;block.&nbsp;&lt;ONIOM&gt;&nbsp;tells&nbsp;GAUSSIANTABLE&nbsp;that&nbsp;this&nbsp;is&nbsp;a&nbsp;block&nbsp;of&nbsp;ONIOM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;jobs.&nbsp;&lt;/ONIOM&gt;&nbsp;tells&nbsp;GAUSSIANTABLE&nbsp;that&nbsp;the&nbsp;ONIOM&nbsp;block&nbsp;ends&nbsp;here.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;GAUSSIANTABLE&nbsp;extracts&nbsp;ONIOM&nbsp;energies&nbsp;for&nbsp;each&nbsp;job,&nbsp;uses&nbsp;the&nbsp;result&nbsp;from<br>
+&nbsp;&nbsp;&nbsp;&nbsp;File1&nbsp;as&nbsp;the&nbsp;reference,&nbsp;and&nbsp;outputs&nbsp;absolute&nbsp;energies&nbsp;(in&nbsp;*hartree*)&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;relative&nbsp;energies&nbsp;(in&nbsp;*kcal/mol*)&nbsp;for&nbsp;all&nbsp;the&nbsp;files&nbsp;(including&nbsp;File1).<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;There&nbsp;is&nbsp;no&nbsp;limitation&nbsp;on&nbsp;the&nbsp;number&nbsp;of&nbsp;files&nbsp;listed&nbsp;in&nbsp;each&nbsp;block.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;GAUSSIANTABLE&nbsp;will&nbsp;output&nbsp;absolute&nbsp;and&nbsp;relative&nbsp;energies&nbsp;(with&nbsp;respect<br>
+&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;the&nbsp;first&nbsp;file&nbsp;in&nbsp;this&nbsp;block)&nbsp;for&nbsp;each&nbsp;file.&nbsp;The&nbsp;files&nbsp;in&nbsp;each&nbsp;block<br>
+&nbsp;&nbsp;&nbsp;&nbsp;should&nbsp;be&nbsp;either&nbsp;all&nbsp;2-layer&nbsp;or&nbsp;all&nbsp;3-layer&nbsp;ONIOM&nbsp;jobs.&nbsp;Mixture&nbsp;of&nbsp;2-<br>
+&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;3-layer&nbsp;ONIOM&nbsp;jobs&nbsp;in&nbsp;a&nbsp;block&nbsp;will&nbsp;cause&nbsp;GAUSSIANTABLE&nbsp;to&nbsp;exit.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;file&nbsp;name&nbsp;with&nbsp;full&nbsp;path&nbsp;can&nbsp;be&nbsp;used,&nbsp;so&nbsp;multiple&nbsp;files&nbsp;in&nbsp;different<br>
+&nbsp;&nbsp;&nbsp;&nbsp;folders&nbsp;can&nbsp;be&nbsp;compared.&nbsp;Path&nbsp;information&nbsp;is&nbsp;not&nbsp;necessary&nbsp;for&nbsp;files<br>
+&nbsp;&nbsp;&nbsp;&nbsp;located&nbsp;in&nbsp;the&nbsp;folder&nbsp;in&nbsp;which&nbsp;GAUSSIANTABLE&nbsp;runs.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;There&nbsp;is&nbsp;no&nbsp;limitation&nbsp;on&nbsp;the&nbsp;number&nbsp;of&nbsp;blocks&nbsp;listed&nbsp;in&nbsp;each&nbsp;input<br>
+&nbsp;&nbsp;&nbsp;&nbsp;file.&nbsp;GAUSSIANTABLE&nbsp;will&nbsp;treat&nbsp;each&nbsp;block&nbsp;in&nbsp;the&nbsp;order&nbsp;that&nbsp;they&nbsp;appear<br>
+&nbsp;&nbsp;&nbsp;&nbsp;in&nbsp;the&nbsp;input&nbsp;file&nbsp;and&nbsp;write&nbsp;output&nbsp;for&nbsp;each&nbsp;block&nbsp;in&nbsp;the&nbsp;same&nbsp;order.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;current&nbsp;version&nbsp;1.0&nbsp;of&nbsp;GAUSSIANTABLE&nbsp;can&nbsp;only&nbsp;analyze&nbsp;Gaussian&nbsp;ONIOM<br>
+&nbsp;&nbsp;&nbsp;&nbsp;job&nbsp;files.&nbsp;In&nbsp;the&nbsp;future,&nbsp;it&nbsp;will&nbsp;be&nbsp;updated&nbsp;to&nbsp;treat&nbsp;regular&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;job&nbsp;(non-ONIOM)&nbsp;files.<br>
+&nbsp;<br>
+EXAMPLES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;gaussiantable.py<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Called&nbsp;without&nbsp;any&nbsp;parameters,&nbsp;GAUSSIANTABLE&nbsp;will&nbsp;display&nbsp;usage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information.&nbsp;If&nbsp;-h&nbsp;or&nbsp;--help&nbsp;is&nbsp;passed,&nbsp;then&nbsp;the&nbsp;full&nbsp;GAUSSIANTABLE<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentation&nbsp;is&nbsp;displayed&nbsp;via&nbsp;perldoc.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;gaussiantable.py&nbsp;-i&nbsp;foo.in&nbsp;-o&nbsp;foo.out<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GAUSSIANTABLE&nbsp;reads&nbsp;foo.in,&nbsp;then&nbsp;writes&nbsp;output&nbsp;to&nbsp;foo.out.<br>
+&nbsp;<br>
+&nbsp;<br>
+VERSION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.0.0<br>
+&nbsp;<br>
+AUTHOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zerui&nbsp;"Jerry"&nbsp;Ma,&nbsp;&lt;jerryma@smu.edu&gt;<br>
+&nbsp;<br>
+COPYRIGHT<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;(c)&nbsp;2009~2010&nbsp;by&nbsp;Peng&nbsp;Tao</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = []</td></tr></table><p>
+<table class="section">
+<tr class="decor author-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Author</strong></td></tr>
+    
+<tr><td class="decor author-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Zerui&nbsp;Ma&nbsp;&lt;jerryma@smu.edu&gt;</td></tr></table><p>
+<table class="section">
+<tr class="decor credits-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Credits</strong></td></tr>
+    
+<tr><td class="decor credits-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><br>
+Peng&nbsp;Tao,&nbsp;for&nbsp;the&nbsp;TAO&nbsp;package&nbsp;and&nbsp;tasking&nbsp;me&nbsp;to&nbsp;translate&nbsp;the&nbsp;package&nbsp;from&nbsp;PERL&nbsp;into&nbsp;Python.<br>
+Larry&nbsp;Wall,&nbsp;for&nbsp;the&nbsp;first&nbsp;postmodern&nbsp;computer&nbsp;language.<br>
+Guido&nbsp;van&nbsp;Rossum,&nbsp;for&nbsp;an&nbsp;excellent&nbsp;programming&nbsp;language.<br>
+</td></tr></table>
+</body></html>

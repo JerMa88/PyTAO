@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module taopackage.oniomlog</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="taopackage.html" class="white">taopackage</a>.oniomlog</strong> (version 2.0.0, 07-31-2025)</td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/oniomlog.py">/Users/zma/Documents/GitHub/TAO_LLM/taopackage_python/taopackage/oniomlog.py</a></td></tr></table>
+    <p><span class="code">NAME<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOMLOG&nbsp;-&nbsp;Gaussian&nbsp;ONIOM&nbsp;job&nbsp;monitoring&nbsp;tool.<br>
+&nbsp;<br>
+SYNOPSIS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;[&nbsp;-d?&nbsp;(?:0~3)&nbsp;]&nbsp;[&nbsp;-fn&nbsp;number&nbsp;]&nbsp;[&nbsp;-fo&nbsp;filename&nbsp;]&nbsp;[&nbsp;-g&nbsp;]&nbsp;[&nbsp;-h&nbsp;]&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;]&nbsp;[&nbsp;-ha&nbsp;]&nbsp;[&nbsp;-i&nbsp;filename&nbsp;]&nbsp;[&nbsp;-l&nbsp;[123]&nbsp;]&nbsp;[&nbsp;-o&nbsp;]&nbsp;[&nbsp;-oi&nbsp;]&nbsp;[&nbsp;-q&nbsp;]&nbsp;[&nbsp;-r<br>
+&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;[&nbsp;-s&nbsp;filename&nbsp;]&nbsp;[&nbsp;-t&nbsp;filename&nbsp;]<br>
+&nbsp;<br>
+DESCRIPTION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;program&nbsp;is&nbsp;a&nbsp;summary&nbsp;and&nbsp;extraction&nbsp;tool&nbsp;for&nbsp;Gaussian&nbsp;ONIOM&nbsp;jobs.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Its&nbsp;main&nbsp;purpose&nbsp;is&nbsp;to&nbsp;monitor&nbsp;and&nbsp;analyze&nbsp;running&nbsp;and&nbsp;finished&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;jobs.<br>
+&nbsp;<br>
+OPTIONS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Command&nbsp;line&nbsp;option&nbsp;specifications&nbsp;are&nbsp;processed&nbsp;from&nbsp;left&nbsp;to&nbsp;right&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;may&nbsp;be&nbsp;specified&nbsp;more&nbsp;than&nbsp;once.&nbsp;If&nbsp;conflicting&nbsp;options&nbsp;are&nbsp;specified,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;later&nbsp;sßpecifications&nbsp;override&nbsp;earlier&nbsp;ones.&nbsp;The&nbsp;input&nbsp;filename&nbsp;passed&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ONIOMLOG&nbsp;must&nbsp;be&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;log&nbsp;file&nbsp;(partial&nbsp;or&nbsp;complete).<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-d?&nbsp;(?:0~3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn&nbsp;on&nbsp;debug&nbsp;printing.&nbsp;The&nbsp;printing&nbsp;level&nbsp;can&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controlled&nbsp;by&nbsp;a&nbsp;given&nbsp;number.&nbsp;The&nbsp;larger&nbsp;the&nbsp;number,&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;information&nbsp;will&nbsp;be&nbsp;printed&nbsp;when&nbsp;the&nbsp;program&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-fn&nbsp;number&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Specify&nbsp;the&nbsp;structrue&nbsp;from&nbsp;geometry&nbsp;optimization&nbsp;job&nbsp;log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file.&nbsp;Default&nbsp;is&nbsp;the&nbsp;last&nbsp;output&nbsp;structure&nbsp;(0).<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-fo&nbsp;filename&nbsp;&nbsp;&nbsp;&nbsp;Write&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;with&nbsp;the&nbsp;new<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coordinates.&nbsp;Default&nbsp;is&nbsp;newONIOMinput.gjf.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-g&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extract&nbsp;atoms&nbsp;which&nbsp;are&nbsp;allowed&nbsp;to&nbsp;move&nbsp;during&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimization.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-h<br>
+&nbsp;&nbsp;&nbsp;&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;usage&nbsp;information.&nbsp;Cannot&nbsp;be&nbsp;used&nbsp;with&nbsp;other<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;options.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-ha&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Using&nbsp;absolute&nbsp;(not&nbsp;relative)&nbsp;energies&nbsp;in&nbsp;hatree&nbsp;for<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimization&nbsp;path&nbsp;output<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-i&nbsp;filename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;ONIOM&nbsp;log&nbsp;file.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-l&nbsp;[123]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose&nbsp;layers&nbsp;for&nbsp;structure&nbsp;extraction.&nbsp;1:&nbsp;H&nbsp;layer,&nbsp;2:&nbsp;M<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;layer,&nbsp;3:&nbsp;L&nbsp;layer.&nbsp;It&nbsp;can&nbsp;be&nbsp;any&nbsp;combination&nbsp;of&nbsp;123&nbsp;in<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any&nbsp;order:1,&nbsp;2,&nbsp;3,&nbsp;12,&nbsp;213,&nbsp;13,&nbsp;23,&nbsp;etc.&nbsp;Default&nbsp;is&nbsp;0<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;-g&nbsp;is&nbsp;used.&nbsp;If&nbsp;-l&nbsp;or&nbsp;-g&nbsp;are&nbsp;not&nbsp;used,&nbsp;level&nbsp;will&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;to&nbsp;1&nbsp;(QM&nbsp;region).&nbsp;In&nbsp;this&nbsp;way,&nbsp;users&nbsp;have&nbsp;more<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flexibility&nbsp;to&nbsp;choose&nbsp;any&nbsp;part&nbsp;of&nbsp;the&nbsp;system.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-o&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Energy&nbsp;of&nbsp;each&nbsp;optimized&nbsp;step&nbsp;will&nbsp;be&nbsp;extracted&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printed&nbsp;out.&nbsp;If&nbsp;both&nbsp;-s&nbsp;and&nbsp;-o&nbsp;are&nbsp;used,&nbsp;structures<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;along&nbsp;the&nbsp;optimization&nbsp;path&nbsp;will&nbsp;also&nbsp;be&nbsp;extracted&nbsp;and<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;saved&nbsp;to&nbsp;the&nbsp;file&nbsp;(file&nbsp;name&nbsp;given&nbsp;by&nbsp;-s&nbsp;flag).&nbsp;The<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;structure&nbsp;file&nbsp;can&nbsp;be&nbsp;loaded&nbsp;by&nbsp;a&nbsp;common&nbsp;visualization<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;program&nbsp;(VMD&nbsp;for&nbsp;example)&nbsp;and&nbsp;played&nbsp;as&nbsp;a&nbsp;movie.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-oi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Write&nbsp;a&nbsp;new&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file.&nbsp;This&nbsp;provides&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method&nbsp;to&nbsp;quickly&nbsp;create&nbsp;a&nbsp;Gaussian&nbsp;input&nbsp;file&nbsp;based&nbsp;on<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;template&nbsp;input&nbsp;file&nbsp;and&nbsp;Gaussian&nbsp;log&nbsp;file.&nbsp;It&nbsp;takes<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coordinates&nbsp;from&nbsp;the&nbsp;Guassian&nbsp;log&nbsp;file&nbsp;and&nbsp;replaces&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;coordinates&nbsp;in&nbsp;the&nbsp;template&nbsp;file&nbsp;with&nbsp;those&nbsp;from&nbsp;the&nbsp;log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file.&nbsp;In&nbsp;this&nbsp;way,&nbsp;the&nbsp;setup&nbsp;of&nbsp;the&nbsp;old&nbsp;input&nbsp;file&nbsp;(atom<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type,&nbsp;partial&nbsp;charges,&nbsp;link&nbsp;atoms,&nbsp;flag&nbsp;for&nbsp;freeze&nbsp;etc.)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;can&nbsp;be&nbsp;kept.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run&nbsp;in&nbsp;quiet&nbsp;mode&nbsp;and&nbsp;do&nbsp;not&nbsp;print&nbsp;progress&nbsp;messages.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-r&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When&nbsp;used,&nbsp;all&nbsp;raw&nbsp;figures&nbsp;from&nbsp;Gaussian&nbsp;log&nbsp;file&nbsp;are<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;displayed.&nbsp;By&nbsp;default,&nbsp;energies&nbsp;are&nbsp;displayed&nbsp;up&nbsp;to&nbsp;six<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;decimal&nbsp;places.&nbsp;Dipole&nbsp;moments&nbsp;are&nbsp;displayed&nbsp;up&nbsp;to&nbsp;four<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;decimal&nbsp;places.&nbsp;Partial&nbsp;charges&nbsp;are&nbsp;displayed&nbsp;up&nbsp;to&nbsp;six<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;decimal&nbsp;places.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-s&nbsp;filename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Specifies&nbsp;the&nbsp;portion&nbsp;of&nbsp;the&nbsp;structure&nbsp;to&nbsp;be&nbsp;extracted<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;output&nbsp;(as&nbsp;XYZ&nbsp;file)&nbsp;to&nbsp;a&nbsp;file&nbsp;with&nbsp;the&nbsp;given&nbsp;file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name.&nbsp;When&nbsp;this&nbsp;flag&nbsp;is&nbsp;not&nbsp;used,&nbsp;no&nbsp;structure&nbsp;will&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracted.&nbsp;When&nbsp;flag&nbsp;-s&nbsp;is&nbsp;used,&nbsp;a&nbsp;filename&nbsp;must&nbsp;be<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;provided.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-t&nbsp;filename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;to&nbsp;be&nbsp;used&nbsp;as&nbsp;a&nbsp;template.<br>
+&nbsp;<br>
+EXAMPLES<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Called&nbsp;without&nbsp;any&nbsp;parameters,&nbsp;ONIOMLOG&nbsp;will&nbsp;display&nbsp;usage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information.&nbsp;If&nbsp;-h&nbsp;or&nbsp;--help&nbsp;is&nbsp;passed&nbsp;then&nbsp;the&nbsp;full&nbsp;ONIOMLOG<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;documentation&nbsp;is&nbsp;displayed&nbsp;via&nbsp;perldoc.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;-i&nbsp;long.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check&nbsp;the&nbsp;energy&nbsp;of&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;job<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;-o&nbsp;-i&nbsp;long.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check&nbsp;the&nbsp;energies&nbsp;of&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;job&nbsp;with&nbsp;optimization<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;-s&nbsp;oniomqm.xyz&nbsp;-o&nbsp;-i&nbsp;oniom.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extract&nbsp;QM&nbsp;region&nbsp;geometries&nbsp;for&nbsp;all&nbsp;of&nbsp;the&nbsp;structures&nbsp;along&nbsp;an<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimization&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;job&nbsp;(oniom.log).&nbsp;and&nbsp;save&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oniom.xyz.&nbsp;The&nbsp;ONIOM&nbsp;setup&nbsp;information&nbsp;is&nbsp;taken&nbsp;from&nbsp;the&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;log&nbsp;file&nbsp;(oniom.log).<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;-s&nbsp;oniom.xyz&nbsp;-t&nbsp;oniominput.gjf&nbsp;-g&nbsp;-i&nbsp;oniom.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extract&nbsp;all&nbsp;the&nbsp;moving&nbsp;parts&nbsp;from&nbsp;the&nbsp;last&nbsp;structure&nbsp;in&nbsp;a&nbsp;Gaussian<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONIOM&nbsp;job&nbsp;(oniom.log)&nbsp;and&nbsp;save&nbsp;to&nbsp;oniom.xyz.&nbsp;The&nbsp;ONIOM&nbsp;setup<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information&nbsp;is&nbsp;taken&nbsp;from&nbsp;the&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(oniominput.gjf).&nbsp;oniominput.gjf&nbsp;will&nbsp;be&nbsp;used&nbsp;as&nbsp;a&nbsp;template&nbsp;for&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;ONIOM&nbsp;job&nbsp;setup&nbsp;(e.g.&nbsp;the&nbsp;moving&nbsp;flag).&nbsp;If&nbsp;the&nbsp;flag&nbsp;-t&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;not&nbsp;used&nbsp;to&nbsp;provide&nbsp;a&nbsp;template&nbsp;file,&nbsp;the&nbsp;Gaussian&nbsp;ONIOM&nbsp;job&nbsp;setup<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information&nbsp;will&nbsp;be&nbsp;obtained&nbsp;from&nbsp;oniom.log.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;-s&nbsp;oniom.xyz&nbsp;-l&nbsp;2&nbsp;-t&nbsp;oniominput.gjf&nbsp;-g&nbsp;-o&nbsp;-i&nbsp;oniom.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extract&nbsp;only&nbsp;layer&nbsp;2&nbsp;for&nbsp;all&nbsp;of&nbsp;the&nbsp;structures&nbsp;along&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimization&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;ONIOM&nbsp;job&nbsp;(oniom.log)&nbsp;and&nbsp;save&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oniom.xyz.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;-oi&nbsp;-t&nbsp;oniominput.gjf&nbsp;-fo&nbsp;new.gjf&nbsp;-i&nbsp;oniom.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create&nbsp;a&nbsp;new&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;(new.gjf)&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;job<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(oniom.log).&nbsp;A&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;(oniominput.gjf)&nbsp;is&nbsp;needed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;as&nbsp;a&nbsp;template.<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;oniomlog.py&nbsp;-oi&nbsp;-fn&nbsp;3&nbsp;-t&nbsp;oniominput.gjf&nbsp;-fo&nbsp;new3.gjf&nbsp;-i&nbsp;oniom.log<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create&nbsp;a&nbsp;new&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;(new.gjf)&nbsp;using&nbsp;the&nbsp;third<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;structure&nbsp;along&nbsp;the&nbsp;optimization&nbsp;from&nbsp;a&nbsp;Gaussian&nbsp;job&nbsp;(oniom.log).&nbsp;A<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaussian&nbsp;ONIOM&nbsp;input&nbsp;file&nbsp;(oniominput.gjf)&nbsp;is&nbsp;needed&nbsp;as&nbsp;a&nbsp;template.<br>
+&nbsp;<br>
+VERSION<br>
+&nbsp;&nbsp;&nbsp;&nbsp;2.0.0<br>
+&nbsp;<br>
+AUTHOR<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zerui&nbsp;"Jerry"&nbsp;Ma,&nbsp;&lt;jerryma@smu.edu&gt;<br>
+&nbsp;<br>
+COPYRIGHT<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;(c)&nbsp;2009~2010&nbsp;by&nbsp;Peng&nbsp;Tao</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = []</td></tr></table><p>
+<table class="section">
+<tr class="decor author-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Author</strong></td></tr>
+    
+<tr><td class="decor author-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Zerui&nbsp;Ma&nbsp;&lt;jerryma@smu.edu&gt;</td></tr></table><p>
+<table class="section">
+<tr class="decor credits-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Credits</strong></td></tr>
+    
+<tr><td class="decor credits-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><br>
+Peng&nbsp;Tao,&nbsp;for&nbsp;the&nbsp;TAO&nbsp;package&nbsp;and&nbsp;tasking&nbsp;me&nbsp;to&nbsp;translate&nbsp;the&nbsp;package&nbsp;from&nbsp;PERL&nbsp;into&nbsp;Python.<br>
+Larry&nbsp;Wall,&nbsp;for&nbsp;the&nbsp;first&nbsp;postmodern&nbsp;computer&nbsp;language.<br>
+Guido&nbsp;van&nbsp;Rossum,&nbsp;for&nbsp;an&nbsp;excellent&nbsp;programming&nbsp;language.<br>
+</td></tr></table>
+</body></html>
